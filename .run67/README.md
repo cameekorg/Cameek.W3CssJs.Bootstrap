@@ -29,6 +29,8 @@ configuration selects the correct solution, test command, package projects and
 optional development host. Targets are listed in `.scripts/release.conf`. Libraries without a .NET test
 project run the release-script regression tests rather than an empty test command.
 
+A matching version tag starts the NuGet and private image workflows. For an image-only release, run **Publish private Bootstrap test images** on `main` from GitHub Actions.
+
 The three version entrypoints are `.scripts/increase-version.sh`,
 `.scripts/tag-latest-version.sh` and `.scripts/increase-and-tag-version.sh`.
 The version actions expose `bumpType` (`patch`, `minor`, `major`, default `patch`).

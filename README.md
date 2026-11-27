@@ -26,13 +26,13 @@ This library supports both Blazor WebAssembly and Blazor Server applications.
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.Bootstrap --version 5.3.9
+dotnet add package Cameek.W3CssJs.Bootstrap --version 5.3.10
 ```
 
 Or add directly to your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.Bootstrap" Version="5.3.9" />
+<PackageReference Include="Cameek.W3CssJs.Bootstrap" Version="5.3.10" />
 ```
 
 ---
@@ -87,9 +87,40 @@ This project is intended for internal use across Cameek-based Blazor solutions.
 - [Cameek.W3CssJs.PrismJs](https://www.nuget.org/packages/Cameek.W3CssJs.PrismJs) – PrismJS syntax highlighting for Blazor
 - [Bootstrap](https://getbootstrap.com/) – Open-source UI toolkit for building responsive web apps
 
+## Run the test hosts
+
+The solution contains the .NET 8 Razor class library and two .NET 10 Blazor apps. Both load Bootstrap CSS, JavaScript and Bootstrap Icons through the library’s `_content/Cameek.W3CssJs.Bootstrap/` URLs. Use the Bootstrap dropdown and the Blazor button to check interactivity in each hosting model.
+
+From the repository root, build with the .NET 10 SDK. Start each host in its own terminal.
+
+```bash
+dotnet build Cameek.W3CssJs.Bootstrap.sln
+dotnet run --project samples/Cameek.W3CssJs.Bootstrap.WebServerTest --urls http://localhost:5086
+dotnet run --project samples/Cameek.W3CssJs.WebAssemblyTest --urls http://localhost:5087
+```
+
+## Private container images
+
+| Host | GHCR image | Serving process |
+| --- | --- | --- |
+| Blazor Server | `ghcr.io/cameekorg/cameek-w3cssjs-bootstrap-webserver-test` | ASP.NET Core with an interactive server circuit |
+| Blazor WebAssembly | `ghcr.io/cameekorg/cameek-w3cssjs-bootstrap-webassembly-test` | Nginx serving the published static app |
+
+Run **Publish private Bootstrap test images** manually from `main` for an image-only release. A matching `vMAJOR.MINOR.PATCH` tag starts both image and NuGet publication. The image workflow verifies private package visibility and publishes Linux x64 and Arm64 images under the package version and `sha-<full Git commit>`. Both apps listen on container port **8080**. [Image workflow](.github/workflows/publish-test-images.yml)
+
+To build the images locally, run these commands from the repository root.
+
+```bash
+docker build -f samples/Cameek.W3CssJs.Bootstrap.WebServerTest/Dockerfile -t bootstrap-server .
+docker build -f samples/Cameek.W3CssJs.WebAssemblyTest/Dockerfile -t bootstrap-wasm .
+docker run --rm -p 127.0.0.1:5086:8080 bootstrap-server
+```
+
+To deploy on Rocky Linux, open DnfAdmin in Run67, connect to the destination account, and choose **Bootstrap Server** or **Bootstrap WASM** on the **Podman** or **Quadlet** tab. The destination account needs read access to the private packages. [Cameek.Run67.DnfAdmin](https://github.com/cameekorg/Cameek.Run67.DnfAdmin)
+
 ## Refresh bundled assets
 
-NuGet wrapper **5.3.9** bundles Bootstrap **5.3.8** (the latest stable 5.x release)
+NuGet wrapper **5.3.10** bundles Bootstrap **5.3.8**
 and Bootstrap Icons **1.13.2**, verified against the official npm registry and
 upstream releases on 2026-11-08. The wrapper version is independent of Bootstrap.
 
@@ -97,10 +128,10 @@ Run `bash .scripts/download-bootstrap.sh` from the repository root, or
 `.scripts\download-bootstrap.bat` on Windows. Both download the pinned CSS, JS,
 source maps, icon fonts and matching licenses, and stop on failed requests.
 
-Build a local package with:
+Build the library package with the .NET 8 SDK. The output goes to `artifacts/nuget`.
 
 ```bash
-dotnet pack Cameek.W3CssJs.Bootstrap.csproj --configuration Release -p:GeneratePackageOnBuild=false --output artifacts/nuget
+bash .scripts/project.sh pack
 ```
 
 Upstream: [Bootstrap releases](https://github.com/twbs/bootstrap/releases) and

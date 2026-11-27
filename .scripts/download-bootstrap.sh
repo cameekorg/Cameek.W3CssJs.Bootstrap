@@ -29,7 +29,7 @@ URL_ICONS_LICENSE="https://raw.githubusercontent.com/twbs/icons/v${ICONS_VERSION
 echo
 echo "Configuring Target Directories and Files"
 echo "----------------------------------------"
-TARGET_WWW_DIR="../wwwroot"
+TARGET_WWW_DIR="../Cameek.W3CssJs.Bootstrap/wwwroot"
 TARGET_CSS_DIR="${TARGET_WWW_DIR}/css"
 TARGET_JS_DIR="${TARGET_WWW_DIR}/js"
 TARGET_FONT_DIR="${TARGET_CSS_DIR}/fonts"

@@ -1,0 +1,59 @@
+@namespace Cameek.W3CssJs.Samples
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+<header class="border-bottom py-3">
+    <div class="container d-flex align-items-center gap-2 fw-semibold">
+        <i class="bi bi-bootstrap-fill text-primary fs-3" aria-hidden="true"></i>
+        Cameek.W3CssJs.Bootstrap
+    </div>
+</header>
+
+<main class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 col-xl-7">
+            <h1 class="fw-bold">@HostingModel</h1>
+            <p class="text-body-secondary mb-4">Use the dropdown to change the alert. The stylesheet, icons and dropdown script come from the Bootstrap library.</p>
+
+            <section class="border rounded-3 p-4" aria-labelledby="preview-heading">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <h2 class="h5 mb-0" id="preview-heading">Alert preview</h2>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" disabled="@(!RendererInfo.IsInteractive)">Alert style</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @foreach (var style in Styles)
+                            {
+                                <li>
+                                    <button class="dropdown-item" type="button" @onclick="() => selected = style">
+                                        @style.Name
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="alert alert-@selected.Color d-flex align-items-center gap-2 mb-0" role="status">
+                    <i class="bi @selected.Icon" aria-hidden="true"></i>
+                    <span><strong>@selected.Name.</strong> @selected.Message</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+@code {
+    [Parameter, EditorRequired]
+    public string HostingModel { get; set; } = string.Empty;
+
+    private sealed record AlertStyle(string Name, string Color, string Icon, string Message);
+
+    private static readonly AlertStyle[] Styles =
+    [
+        new("Success", "success", "bi-check-circle-fill", "All checks passed."),
+        new("Warning", "warning", "bi-exclamation-triangle-fill", "A check needs attention."),
+        new("Error", "danger", "bi-x-circle-fill", "A check failed.")
+    ];
+
+    private AlertStyle selected = Styles[0];
+}

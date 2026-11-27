@@ -3,7 +3,7 @@
 ## Unified repository commands
 
 All nine Cameek NuGet repositories share these entrypoints. This repository keeps
-its version in `Cameek.W3CssJs.Bootstrap.csproj`; `.scripts/release.conf` selects its actual projects.
+its version in `Cameek.W3CssJs.Bootstrap/Cameek.W3CssJs.Bootstrap.csproj`; `.scripts/release.conf` selects its actual projects.
 
 ```bash
 .scripts/read-version.sh

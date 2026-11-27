@@ -1,6 +1,10 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cameek.W3CssJs.Bootstrap", "Cameek.W3CssJs.Bootstrap.csproj", "{D31B8CEA-B680-4512-95AE-3D1CAFDAECFC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cameek.W3CssJs.Bootstrap", "Cameek.W3CssJs.Bootstrap\Cameek.W3CssJs.Bootstrap.csproj", "{D31B8CEA-B680-4512-95AE-3D1CAFDAECFC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cameek.W3CssJs.Bootstrap.WebServerTest", "samples\Cameek.W3CssJs.Bootstrap.WebServerTest\Cameek.W3CssJs.Bootstrap.WebServerTest.csproj", "{08CE212C-0B33-4530-A7D5-634F03C75F60}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cameek.W3CssJs.WebAssemblyTest", "samples\Cameek.W3CssJs.WebAssemblyTest\Cameek.W3CssJs.WebAssemblyTest.csproj", "{7DB88126-5B7D-4E6C-84C9-86C40B7D2147}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +16,16 @@ Global
 		{D31B8CEA-B680-4512-95AE-3D1CAFDAECFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D31B8CEA-B680-4512-95AE-3D1CAFDAECFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D31B8CEA-B680-4512-95AE-3D1CAFDAECFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08CE212C-0B33-4530-A7D5-634F03C75F60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08CE212C-0B33-4530-A7D5-634F03C75F60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08CE212C-0B33-4530-A7D5-634F03C75F60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08CE212C-0B33-4530-A7D5-634F03C75F60}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DB88126-5B7D-4E6C-84C9-86C40B7D2147}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DB88126-5B7D-4E6C-84C9-86C40B7D2147}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DB88126-5B7D-4E6C-84C9-86C40B7D2147}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DB88126-5B7D-4E6C-84C9-86C40B7D2147}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal

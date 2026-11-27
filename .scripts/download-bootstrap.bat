@@ -26,7 +26,7 @@ set URL_ICONS_LICENSE=https://raw.githubusercontent.com/twbs/icons/v%ICONS_VERSI
 @echo.
 @echo Configuring Target Directories and Files
 @echo ----------------------------------------
-set TARGET_WWW_DIR=../wwwroot
+set TARGET_WWW_DIR=../Cameek.W3CssJs.Bootstrap/wwwroot
 set TARGET_CSS_DIR=%TARGET_WWW_DIR%/css
 set TARGET_JS_DIR=%TARGET_WWW_DIR%/js
 set TARGET_FONT_DIR=%TARGET_CSS_DIR%/fonts
