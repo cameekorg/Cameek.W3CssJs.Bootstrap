@@ -11,7 +11,11 @@ container=$("$engine" run --detach --publish 127.0.0.1::8080 "$image")
 trap '"$engine" rm --force "$container" >/dev/null' EXIT
 address=$("$engine" port "$container" 8080/tcp)
 base="http://$address"
-page=$(curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 "$base/")
+page=$(curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 1 \
+    --max-time 3 --retry-max-time 30 "$base/") || {
+    "$engine" logs --tail 30 "$container" >&2
+    exit 1
+}
 boot=$(grep -oE 'src="/?_framework/blazor\.web[^"]*\.js"' <<< "$page" | cut -d'"' -f2)
 curl --fail --silent --show-error "$base/${boot#/}" >/dev/null
 if [[ $mode == webserver ]]; then
