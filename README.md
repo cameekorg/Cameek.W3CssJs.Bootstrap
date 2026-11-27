@@ -89,7 +89,7 @@ This project is intended for internal use across Cameek-based Blazor solutions.
 
 ## Run the test hosts
 
-The solution contains the .NET 8 Razor class library and two .NET 10 Blazor apps. Both load Bootstrap CSS, JavaScript and Bootstrap Icons through the library’s `_content/Cameek.W3CssJs.Bootstrap/` URLs. Use the Bootstrap dropdown and the Blazor button to check interactivity in each hosting model.
+The solution contains the .NET 8 Razor class library and two .NET 10 Blazor apps. Both load Bootstrap CSS, JavaScript and Bootstrap Icons through the library’s `_content/Cameek.W3CssJs.Bootstrap/` URLs. Choose **Alert style → Warning** to open the Bootstrap dropdown and see Blazor update the preview in each hosting model.
 
 From the repository root, build with the .NET 10 SDK. Start each host in its own terminal.
 
