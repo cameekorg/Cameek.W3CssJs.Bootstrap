@@ -25,10 +25,10 @@ jobs:
       matrix:
         include:
           - mode: webserver
-            project: Cameek.W3CssJs.Bootstrap.WebServerTest
+            project: Cameek.W3CssJs.Bootstrap.Samples.WebServer
             package: cameek-w3cssjs-bootstrap-webserver-test
           - mode: webassembly
-            project: Cameek.W3CssJs.WebAssemblyTest
+            project: Cameek.W3CssJs.Bootstrap.Samples.WebAssembly
             package: cameek-w3cssjs-bootstrap-webassembly-test
     env:
       IMAGE: ghcr.io/cameekorg/${{ matrix.package }}

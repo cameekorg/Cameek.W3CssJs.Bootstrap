@@ -13,7 +13,7 @@ cd "$(dirname "$0")" || exit
 
 echo "Configuring Version and URLs"
 echo "----------------------------"
-VERSION="5.3.8"
+VERSION="5.3.9"
 URL_BASE="https://cdn.jsdelivr.net/npm/bootstrap@${VERSION}/dist"
 
 # Bootstrap Icons
@@ -25,6 +25,7 @@ URL_FONT_WOFF2="https://cdn.jsdelivr.net/npm/bootstrap-icons@${ICONS_VERSION}/fo
 # License
 URL_LICENSE="https://raw.githubusercontent.com/twbs/bootstrap/v${VERSION}/LICENSE"
 URL_ICONS_LICENSE="https://raw.githubusercontent.com/twbs/icons/v${ICONS_VERSION}/LICENSE"
+URL_POPPER_LICENSE="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/LICENSE.md"
 
 echo
 echo "Configuring Target Directories and Files"
@@ -35,6 +36,7 @@ TARGET_JS_DIR="${TARGET_WWW_DIR}/js"
 TARGET_FONT_DIR="${TARGET_CSS_DIR}/fonts"
 TARGET_LICENSE="${TARGET_WWW_DIR}/LICENSE-bootstrap.txt"
 TARGET_ICONS_LICENSE="${TARGET_WWW_DIR}/LICENSE-bootstrap-icons.txt"
+TARGET_POPPER_LICENSE="${TARGET_WWW_DIR}/LICENSE-popper.txt"
 
 echo
 echo "Creating Directories"
@@ -93,6 +95,7 @@ curl --fail --show-error --silent --location -o "${TARGET_FONT_DIR}/bootstrap-ic
 # License
 curl --fail --show-error --silent --location -o "$TARGET_LICENSE" "$URL_LICENSE"
 curl --fail --show-error --silent --location -o "$TARGET_ICONS_LICENSE" "$URL_ICONS_LICENSE"
+curl --fail --show-error --silent --location -o "$TARGET_POPPER_LICENSE" "$URL_POPPER_LICENSE"
 
 echo
 echo "==================================="

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Cameek.W3CssJs.Bootstrap/Cameek.W3CssJs.Bootstrap.csproj" />
+    <ProjectReference Include="../Cameek.W3CssJs.Bootstrap.Samples/Cameek.W3CssJs.Bootstrap.Samples.csproj" />
+  </ItemGroup>
+</Project>

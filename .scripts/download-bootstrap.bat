@@ -10,7 +10,7 @@ pushd "%~dp0" || exit /b 1
 
 @echo Configuring Version and URLs
 @echo ----------------------------
-set VERSION=5.3.8
+set VERSION=5.3.9
 set URL_BASE=https://cdn.jsdelivr.net/npm/bootstrap@%VERSION%/dist
 
 :: Bootstrap Icons
@@ -22,6 +22,7 @@ set URL_FONT_WOFF2=https://cdn.jsdelivr.net/npm/bootstrap-icons@%ICONS_VERSION%/
 :: License
 set URL_LICENSE=https://raw.githubusercontent.com/twbs/bootstrap/v%VERSION%/LICENSE
 set URL_ICONS_LICENSE=https://raw.githubusercontent.com/twbs/icons/v%ICONS_VERSION%/LICENSE
+set URL_POPPER_LICENSE=https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/LICENSE.md
 
 @echo.
 @echo Configuring Target Directories and Files
@@ -32,6 +33,7 @@ set TARGET_JS_DIR=%TARGET_WWW_DIR%/js
 set TARGET_FONT_DIR=%TARGET_CSS_DIR%/fonts
 set TARGET_LICENSE=%TARGET_WWW_DIR%/LICENSE-bootstrap.txt
 set TARGET_ICONS_LICENSE=%TARGET_WWW_DIR%/LICENSE-bootstrap-icons.txt
+set TARGET_POPPER_LICENSE=%TARGET_WWW_DIR%/LICENSE-popper.txt
 
 @echo.
 @echo Creating Directories
@@ -79,6 +81,7 @@ curl --fail --show-error --silent --location -o "%TARGET_FONT_DIR%/bootstrap-ico
 curl --fail --show-error --silent --location -o "%TARGET_LICENSE%" "%URL_LICENSE%" || goto :download_failed
 
 curl --fail --show-error --silent --location -o "%TARGET_ICONS_LICENSE%" "%URL_ICONS_LICENSE%" || goto :download_failed
+curl --fail --show-error --silent --location -o "%TARGET_POPPER_LICENSE%" "%URL_POPPER_LICENSE%" || goto :download_failed
 
 popd
 

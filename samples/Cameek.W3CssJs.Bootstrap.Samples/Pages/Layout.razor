@@ -1,0 +1,62 @@
+@page "/layout"
+
+<PageTitle>Layout · Bootstrap samples</PageTitle>
+<h1>Layout</h1>
+<p class="sample-intro">Arrange the cards in a responsive grid. Below 768 pixels, the cards stack in one column.</p>
+
+<section class="card sample-card" aria-labelledby="grid-heading">
+    <div class="card-header"><h2 id="grid-heading">Grid preview</h2></div>
+    <div class="card-body border-bottom d-flex flex-wrap align-items-end gap-3">
+        <div>
+            <label class="form-label" for="grid-columns">Columns at 768px and up</label>
+            <select id="grid-columns" class="form-select" @bind="columns" disabled="@(!RendererInfo.IsInteractive)">
+                <option value="1">1 column</option>
+                <option value="2">2 columns</option>
+                <option value="3">3 columns</option>
+            </select>
+        </div>
+        <div>
+            <label class="form-label" for="grid-spacing">Gutter</label>
+            <select id="grid-spacing" class="form-select" @bind="gutter" disabled="@(!RendererInfo.IsInteractive)">
+                <option value="1">Small</option>
+                <option value="3">Medium</option>
+                <option value="4">Large</option>
+            </select>
+        </div>
+    </div>
+    <div class="sample-stage">
+        <div class="@GridClass">
+            @foreach (var asset in AssetTypes)
+            {
+                <div class="col">
+                    <article class="card sample-tile h-100">
+                        <div class="card-body">
+                            <i class="bi @asset.Icon sample-feature-icon @asset.Tint" aria-hidden="true"></i>
+                            <h3 class="h5">@asset.Name</h3>
+                            <p class="small text-body-secondary mb-0">@asset.Description</p>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="card-footer">
+        <h3 class="h6">Row classes</h3>
+        <code aria-live="polite">@GridClass</code>
+    </div>
+</section>
+
+@code {
+    private sealed record Asset(string Name, string Description, string Icon, string Tint);
+
+    private static readonly Asset[] AssetTypes =
+    [
+        new("Styles", "Grid, spacing and components.", "bi-filetype-css", ""),
+        new("Scripts", "Dropdowns, panels and dialogs.", "bi-braces", "sample-mint"),
+        new("Icons", "Symbols bundled as a web font.", "bi-fonts", "sample-peach")
+    ];
+
+    private int columns = 3;
+    private int gutter = 3;
+    private string GridClass => $"row row-cols-1 row-cols-md-{columns} g-{gutter}";
+}

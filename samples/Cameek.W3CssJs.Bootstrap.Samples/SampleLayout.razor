@@ -1,0 +1,36 @@
+@inherits LayoutComponentBase
+
+<a class="sample-skip visually-hidden-focusable" href="#main-content">Skip to example</a>
+<header class="sample-masthead">
+    <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+        <a href="./" class="sample-brand d-inline-flex align-items-center gap-2 text-decoration-none">
+            <i class="bi bi-bootstrap-fill fs-3" aria-hidden="true"></i>
+            Bootstrap samples
+        </a>
+        <span class="sample-host d-inline-flex align-items-center gap-2">
+            <i class="bi bi-window-stack" aria-hidden="true"></i>@HostingModel
+        </span>
+    </div>
+</header>
+
+<div class="container-xl sample-shell">
+    <nav aria-label="Examples" class="sample-nav">
+        <NavLink href="" Match="NavLinkMatch.All">
+            <i class="bi bi-chat-square-text" aria-hidden="true"></i>Feedback
+        </NavLink>
+        <NavLink href="forms">
+            <i class="bi bi-ui-checks" aria-hidden="true"></i>Forms
+        </NavLink>
+        <NavLink href="layout">
+            <i class="bi bi-layout-three-columns" aria-hidden="true"></i>Layout
+        </NavLink>
+    </nav>
+    <main id="main-content" tabindex="-1" class="sample-main">
+        @Body
+    </main>
+</div>
+
+@code {
+    [CascadingParameter(Name = "HostingModel")]
+    public string HostingModel { get; set; } = string.Empty;
+}

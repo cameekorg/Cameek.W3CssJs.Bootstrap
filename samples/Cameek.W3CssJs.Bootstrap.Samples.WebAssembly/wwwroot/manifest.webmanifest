@@ -1,0 +1,14 @@
+{
+  "name": "Cameek Bootstrap Samples",
+  "short_name": "Bootstrap Samples",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9fc",
+  "theme_color": "#241a3a",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

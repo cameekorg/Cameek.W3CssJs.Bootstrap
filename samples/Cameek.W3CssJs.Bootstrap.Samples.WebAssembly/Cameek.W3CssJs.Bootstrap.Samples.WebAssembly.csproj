@@ -4,12 +4,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
   </PropertyGroup>
   <ItemGroup>
+    <ServiceWorker Include="wwwroot/service-worker.js" PublishedContent="wwwroot/service-worker.published.js" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
     <ProjectReference Include="../../Cameek.W3CssJs.Bootstrap/Cameek.W3CssJs.Bootstrap.csproj" />
-    <Content Include="../Shared/BootstrapDemo.razor" Link="BootstrapDemo.razor" />
+    <ProjectReference Include="../Cameek.W3CssJs.Bootstrap.Samples/Cameek.W3CssJs.Bootstrap.Samples.csproj" />
   </ItemGroup>
 </Project>

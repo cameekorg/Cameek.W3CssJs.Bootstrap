@@ -1,6 +1,5 @@
-@page "/"
 @using Cameek.W3CssJs.Bootstrap
-@using Cameek.W3CssJs.Samples
+@using Cameek.W3CssJs.Bootstrap.Samples
 @using Microsoft.AspNetCore.Components.Web
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 
@@ -10,13 +9,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <base href="/" />
-    <title>Bootstrap · Blazor Server</title>
     <link href="@PathsBootstrap.BootstrapMinCss" rel="stylesheet" />
     <link href="@PathsBootstrap.BootstrapIconsCss" rel="stylesheet" />
+    <link href="_content/Cameek.W3CssJs.Bootstrap.Samples/samples.css" rel="stylesheet" />
     <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
 </head>
 <body>
-    <BootstrapDemo HostingModel="Blazor Server" @rendermode="InteractiveServer" />
+    <SampleRoutes HostingModel="Blazor Server" @rendermode="InteractiveServer" />
     <script src="@PathsBootstrap.BootstrapBundleMinJs"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>

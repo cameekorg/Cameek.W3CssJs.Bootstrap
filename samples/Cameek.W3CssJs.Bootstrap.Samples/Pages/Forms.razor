@@ -1,0 +1,69 @@
+@page "/forms"
+
+<PageTitle>Forms · Bootstrap samples</PageTitle>
+<h1>Forms</h1>
+<p class="sample-intro">Set up a sample digest and preview the result. The form stays in this demo.</p>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="card sample-card" aria-labelledby="digest-heading">
+            <div class="card-header"><h2 id="digest-heading">Digest preferences</h2></div>
+            <form class="card-body" @onsubmit="ApplyPreferences" @onsubmit:preventDefault>
+                <fieldset disabled="@(!RendererInfo.IsInteractive)">
+                    <div class="mb-4">
+                        <label for="digest-name" class="form-label">Display name</label>
+                        <input id="digest-name" class="form-control" placeholder="e.g. Morgan" required
+                               maxlength="60" pattern=".*\S.*" title="Enter a name containing a visible character."
+                               @bind="displayName" />
+                    </div>
+                    <div class="mb-4">
+                        <label for="digest-frequency" class="form-label">Frequency</label>
+                        <select id="digest-frequency" class="form-select" @bind="frequency">
+                            <option>Weekly</option>
+                            <option>Daily</option>
+                            <option>Monthly</option>
+                        </select>
+                    </div>
+                    <div class="form-check form-switch mb-4">
+                        <input id="digest-notes" class="form-check-input" type="checkbox" role="switch"
+                               @bind="includeNotes" />
+                        <label class="form-check-label" for="digest-notes">Include release notes</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Preview digest</button>
+                </fieldset>
+            </form>
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="card sample-card h-100" aria-labelledby="digest-preview">
+            <div class="card-header"><h2 id="digest-preview">Digest preview</h2></div>
+            <div class="card-body" role="status">
+                @if (preview is null)
+                {
+                    <i class="bi bi-envelope-paper sample-feature-icon" aria-hidden="true"></i>
+                    <p class="text-body-secondary mb-0">Your preview will appear here when you submit the form.</p>
+                }
+                else
+                {
+                    <i class="bi bi-envelope-open sample-feature-icon" aria-hidden="true"></i>
+                    <h3 class="h5 text-break">Hello, @preview.Name!</h3>
+                    <p class="mb-0">@preview.Frequency digest with component updates@(preview.IncludeNotes ? " and release notes" : "").</p>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+
+@code {
+    private sealed record Digest(string Name, string Frequency, bool IncludeNotes);
+
+    private string displayName = string.Empty;
+    private string frequency = "Weekly";
+    private bool includeNotes = true;
+    private Digest? preview;
+
+    private void ApplyPreferences()
+    {
+        preview = new(displayName.Trim(), frequency, includeNotes);
+    }
+}

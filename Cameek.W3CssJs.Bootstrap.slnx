@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Cameek.W3CssJs.Bootstrap/Cameek.W3CssJs.Bootstrap.csproj" />
+  <Folder Name="/samples/">
+    <Project Path="samples/Cameek.W3CssJs.Bootstrap.Samples/Cameek.W3CssJs.Bootstrap.Samples.csproj" />
+    <Project Path="samples/Cameek.W3CssJs.Bootstrap.Samples.WebAssembly/Cameek.W3CssJs.Bootstrap.Samples.WebAssembly.csproj" />
+    <Project Path="samples/Cameek.W3CssJs.Bootstrap.Samples.WebServer/Cameek.W3CssJs.Bootstrap.Samples.WebServer.csproj" />
+  </Folder>
+</Solution>
