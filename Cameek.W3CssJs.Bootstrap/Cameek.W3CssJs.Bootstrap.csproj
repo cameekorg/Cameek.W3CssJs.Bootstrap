@@ -10,7 +10,7 @@
 
         <!-- NuGet Metadata -->
         <PackageId>Cameek.W3CssJs.Bootstrap</PackageId>
-        <Version>5.3.12</Version>
+        <Version>5.3.13</Version>
         <Authors>Cameek</Authors>
         <Company>Cameek</Company>
         <Description>Bootstrap 5.3.9 CSS and JavaScript, Bootstrap Icons 1.13.2 fonts, and C# asset paths for Blazor and ASP.NET Core Razor projects.</Description>
