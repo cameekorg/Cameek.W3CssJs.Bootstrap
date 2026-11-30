@@ -90,7 +90,7 @@ docker run --rm -p 127.0.0.1:5086:8080 bootstrap-server
 docker run --rm -p 127.0.0.1:5087:8080 bootstrap-wasm
 ```
 
-Run **Publish private Bootstrap test images** manually from `main` for an image-only release. A matching `vMAJOR.MINOR.PATCH` tag triggers both image and NuGet publication. The image workflow checks private package visibility and publishes Linux x64 and Arm64 images under the package version and `sha-<full Git commit>`. Both images listen on port 8080. [Image workflow](.github/workflows/publish-test-images.yml)
+Run **Publish private Bootstrap test images** manually from `main` for an image-only release. A matching `vMAJOR.MINOR.PATCH` tag triggers both image and NuGet publication. The image workflow checks private package visibility and publishes Linux x64 and Arm64 images under the package version and `sha-<full Git commit>`. For the newest stable Git tag, `:latest` points to the same image as the version tag. Both images listen on port 8080. [Image workflow](.github/workflows/publish-test-images.yml)
 
 For Rocky Linux, open DnfAdmin in Run67, connect to an account with read access to the private packages, and choose **Bootstrap Server** or **Bootstrap WASM** on the **Podman** or **Quadlet** tab. [Cameek.Run67.DnfAdmin](https://github.com/cameekorg/Cameek.Run67.DnfAdmin)
 
