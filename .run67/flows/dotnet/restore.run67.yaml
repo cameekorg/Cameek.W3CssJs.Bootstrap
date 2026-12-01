@@ -5,24 +5,24 @@ metadata:
   name: restore
   namespace: maintenance.dotnet
   title: ♻️ Restore dependencies
-  description: Restore dependencies for the configured project or solution.
+  description: Restore the Bootstrap solution.
   tags: [dotnet, development, restore]
 
 target: local
 
-steps:
-  # Resolve the checkout before using repository-relative scripts.
+beforeSteps:
+  # Find the checkout so the action also works from a project subdirectory.
   - id: detect-repository-root
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Restore NuGet dependencies for all projects in the solution.
   - id: restore-project
-    title: ♻️ Restore dependencies
+    title: ♻️ Restore solution
     run:
-      executable: bash
-      arguments:
-        - .scripts/project.sh
-        - restore
+      executable: dotnet
+      arguments: [restore, Cameek.W3CssJs.Bootstrap.sln]
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"

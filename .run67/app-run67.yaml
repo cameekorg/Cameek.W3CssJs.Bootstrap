@@ -11,7 +11,7 @@ tabs:
     type: favorites
     label: "🔖 Cameek.W3CssJs.Bootstrap Project"
     rows:
-      # The repository adapter selects this project's solution and packages.
+      # Open a flow to review its build target and commands.
       - items:
           - label: "♻️ Restore"
             flow: ./flows/dotnet/restore.run67.yaml
@@ -53,7 +53,7 @@ tabs:
     type: text
     label: "❔ Project Help"
     text: |-
-      Restore / Build / Test use this repository's configured project or solution.
+      Restore and Build target the solution. Test runs the release and project script checks.
       Package creates local NuGet packages; it does not publish them.
       Cleanup confirms before cleaning generated Debug and Release output.
       Git Status shows the current branch, version and working-tree changes.

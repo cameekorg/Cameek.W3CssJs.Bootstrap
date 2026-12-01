@@ -10,14 +10,16 @@ metadata:
 
 target: local
 
-steps:
-  # Resolve the checkout before using repository-relative scripts.
+beforeSteps:
+  # Find the checkout so the action also works from a project subdirectory.
   - id: detect-repository-root
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Check which version tag would be created for the current commit.
   - id: preview-tag
     title: 👀 Preview current-version tag
     run:
@@ -27,6 +29,7 @@ steps:
         - --dry-run
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
 
+  # Display the tag that will trigger the publication workflow.
   - id: show-tag-plan
     title: 📋 Review tag plan
     message:
@@ -35,11 +38,13 @@ steps:
 
         A pushed version tag starts the repository's NuGet publishing workflow.
 
+  # Ask before publishing the version tag to the remote.
   - id: confirm-tag
     title: ✅ Confirm release tag
     confirm:
       message: Create and push the current committed version tag?
 
+  # Create the checked version tag and push it to start publication.
   - id: tag-version
     title: 🏷️ Tag current version
     run:

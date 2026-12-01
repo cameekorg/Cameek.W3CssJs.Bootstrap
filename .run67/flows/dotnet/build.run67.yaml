@@ -5,24 +5,37 @@ metadata:
   name: build
   namespace: maintenance.dotnet
   title: 🔨 Build
-  description: Build the configured project or solution in Release.
+  description: Build the Bootstrap solution using CONFIGURATION or Release.
   tags: [dotnet, development, build]
 
 target: local
 
-steps:
-  # Resolve the checkout before using repository-relative scripts.
+beforeSteps:
+  # Find the checkout so the action also works from a project subdirectory.
   - id: detect-repository-root
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
-  - id: build-project
-    title: 🔨 Build
+  # Use the caller’s CONFIGURATION value, falling back to Release.
+  - id: configuration
+    title: ⚙️ Read build configuration
     run:
       executable: bash
       arguments:
-        - .scripts/project.sh
+        - -c
+        - printf '%s' "${CONFIGURATION:-Release}"
+
+steps:
+  # Build the solution with the selected configuration.
+  - id: build-project
+    title: 🔨 Build solution
+    run:
+      executable: dotnet
+      arguments:
         - build
+        - Cameek.W3CssJs.Bootstrap.sln
+        - --configuration
+        - "${{ steps.configuration.outputs.stdout }}"
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"

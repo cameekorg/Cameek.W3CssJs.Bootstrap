@@ -10,19 +10,27 @@ metadata:
 
 target: local
 
-steps:
-  # Resolve the checkout before using repository-relative scripts.
+beforeSteps:
+  # Find the checkout so the action also works from a project subdirectory.
   - id: detect-repository-root
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Use short status to include the branch name and local file changes.
   - id: show-status
     title: 🌿 Show repository status
     run:
+      executable: git
+      arguments: [status, --short, --branch]
+      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+
+  # Read the canonical package version using the release checks.
+  - id: show-version
+    title: 🏷️ Read package version
+    run:
       executable: bash
-      arguments:
-        - .scripts/project.sh
-        - status
+      arguments: [.scripts/read-version.sh]
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"

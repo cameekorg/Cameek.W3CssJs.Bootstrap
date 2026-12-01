@@ -15,7 +15,7 @@ confirmation for mutation actions still apply.
 | --- | --- |
 | [♻️ Restore](flows/dotnet/restore.run67.yaml) | Restore the configured solution/project |
 | [🔨 Build](flows/dotnet/build.run67.yaml) | Build in Release |
-| [🧪 Test](flows/dotnet/test.run67.yaml) | Run the configured Release tests |
+| [🧪 Test](flows/dotnet/test.run67.yaml) | Run the release and project command regression suites |
 | [📦 Package](flows/dotnet/package.run67.yaml) | Create local NuGet packages |
 | [🧹 Cleanup](flows/dotnet/cleanup.run67.yaml) | Confirm cleaning generated Debug and Release output |
 | [🌿 Git status](flows/git/status.run67.yaml) | Show the branch, version and local changes |
@@ -24,10 +24,12 @@ confirmation for mutation actions still apply.
 | [🏷️ Tag current version](flows/git/tag-latest-version.run67.yaml) | Preview and push the current committed version tag |
 | [🚀 Increase & release](flows/git/increase-and-release-version.run67.yaml) | Preview, confirm, bump, commit, push and tag |
 
-The .NET, status and snapshot Flows delegate to `.scripts/project.sh`. Repository
-configuration selects the correct solution, test command, package projects and
-optional development host. Targets are listed in `.scripts/release.conf`. Libraries without a .NET test
-project run the release-script regression tests rather than an empty test command.
+The build, restore and clean flows call `dotnet` on this checkout's `.sln`.
+Pack runs `dotnet pack` from the Razor library directory to select its SDK.
+Build and pack use `CONFIGURATION` when set and default to Release. Test runs
+the two shell regression suites. Status shows the Git branch and package
+version. The snapshot action uses `.scripts/project.sh snapshot` to archive
+the selected history and generate checksums.
 
 A matching version tag starts the NuGet and private image workflows. For an image-only release, run **Publish private Bootstrap test images** on `main` from GitHub Actions.
 

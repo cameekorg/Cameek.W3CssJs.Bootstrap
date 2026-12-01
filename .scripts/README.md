@@ -42,7 +42,7 @@ Common local actions:
 Build/test default to Release. Test runs the release-script regression fixtures
 and any configured .NET suite; libraries without a .NET test project say so.
 Pack writes local packages under ignored `artifacts/nuget` and never publishes.
-Run67 delegates packing to its existing tool-package script. Clean runs .NET
+The Run67 Package flow calls `dotnet pack` inside the Razor library directory. Clean runs .NET
 clean for Debug and Release, retaining packages and snapshots. Where configured,
 `.scripts/project.sh run` starts the development host.
 

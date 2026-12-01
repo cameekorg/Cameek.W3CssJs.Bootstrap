@@ -16,14 +16,16 @@ inputs:
     default: patch
     allowedValues: [patch, minor, major]
 
-steps:
-  # Resolve the checkout before using repository-relative scripts.
+beforeSteps:
+  # Find the checkout so the action also works from a project subdirectory.
   - id: detect-repository-root
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
+steps:
+  # Show which local branch will receive the version commit.
   - id: detect-current-branch
     title: 🌿 Read current branch
     run:
@@ -31,6 +33,7 @@ steps:
       arguments: [branch, --show-current]
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
 
+  # Preview the version bump, commit and tag before changing the checkout.
   - id: preview-release
     title: 👀 Preview version change
     run:
@@ -41,6 +44,7 @@ steps:
         - --dry-run
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
 
+  # Display the dry-run output so the exact version change can be reviewed.
   - id: show-release-plan
     title: 📋 Review version plan
     message:
@@ -55,11 +59,13 @@ steps:
         creates and pushes its matching vMAJOR.MINOR.PATCH tag. The tag starts
         the repository's NuGet publishing workflow.
 
+  # Confirm the branch push and release tag after reviewing the preview.
   - id: confirm-release
     title: ✅ Confirm version action
     confirm:
       message: Commit and push this version bump, then create and push its release tag?
 
+  # Push the version commit and then the matching tag that starts publication.
   - id: release-version
     title: 🚀 Increase & release version
     run:
@@ -71,6 +77,7 @@ steps:
         - --yes
       workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
 
+  # Report the result once the release command has succeeded.
   - id: complete
     title: 🎉 Version action completed
     message:

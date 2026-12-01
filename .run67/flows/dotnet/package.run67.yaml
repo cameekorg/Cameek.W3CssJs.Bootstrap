@@ -5,24 +5,40 @@ metadata:
   name: package
   namespace: maintenance.dotnet
   title: 📦 Package
-  description: Build local NuGet packages using the repository packaging recipe.
+  description: Pack the Razor library into artifacts/nuget with its .NET 8 SDK.
   tags: [dotnet, development, package]
 
 target: local
 
-steps:
-  # Resolve the checkout before using repository-relative scripts.
+beforeSteps:
+  # Find the checkout so the action also works from a project subdirectory.
   - id: detect-repository-root
     title: 📍 Locate repository
     run:
       executable: git
       arguments: [rev-parse, --show-toplevel]
 
-  - id: package-project
-    title: 📦 Package
+  # Use the caller’s CONFIGURATION value, falling back to Release.
+  - id: configuration
+    title: ⚙️ Read build configuration
     run:
       executable: bash
       arguments:
-        - .scripts/project.sh
+        - -c
+        - printf '%s' "${CONFIGURATION:-Release}"
+
+steps:
+  # Run from the library directory so its global.json selects the packaging SDK.
+  - id: package-project
+    title: 📦 Pack Razor library
+    run:
+      executable: dotnet
+      arguments:
         - pack
-      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}"
+        - Cameek.W3CssJs.Bootstrap.csproj
+        - --configuration
+        - "${{ steps.configuration.outputs.stdout }}"
+        - "-p:GeneratePackageOnBuild=false"
+        - --output
+        - ../artifacts/nuget
+      workingDirectory: "${{ trim(steps.detect-repository-root.outputs.stdout) }}/Cameek.W3CssJs.Bootstrap"
